@@ -15,7 +15,7 @@ public class OllamaController {
 
     @GetMapping("/{prompt}")
     public String getAnswer(@PathVariable String prompt,
-                             @RequestParam(defaultValue = "default") String conversationId) {
+                             @RequestParam String conversationId) {
         return ollamaService.getAnswer(prompt, conversationId);
     }
 

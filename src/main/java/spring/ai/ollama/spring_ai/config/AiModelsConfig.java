@@ -14,7 +14,17 @@ import java.util.List;
 @Slf4j
 @Configuration
 public class AiModelsConfig {
-    @Bean       //to use ChatMemory, we must use advisor which call CM before/after communicating with AI
+
+    //example of creating chatClient with only SimpleLoggerAdvisor,we can do it directly inside chatClient calling AI in service layer
+//    @Bean
+//    public ChatClient chatClient(ChatClient.Builder builder) {
+//
+//        return builder
+//                .defaultAdvisors(new SimpleLoggerAdvisor())
+//                .build();
+//    }
+
+    //@Bean       //to use ChatMemory, we must use advisor which call CM before/after communicating with AI
     public ChatClient chatClient(ChatClient.Builder builder, ChatMemory chatMemory) {
 
         log.info("Creating ChatClient bean  and ChatMemory");
@@ -27,11 +37,13 @@ public class AiModelsConfig {
                 .build();
     }
 
-    @Bean(name="ollamaChatClient")
-    public ChatClient ollamaChatModel(OllamaChatModel ollamaChatModel) {
-        return ChatClient.builder(ollamaChatModel)
-                .build();
-    }
+//    @Bean(name="ollamaChatClient")
+//    public ChatClient ollamaChatModel(OllamaChatModel ollamaChatModel) {
+//        return ChatClient.builder(ollamaChatModel)
+//                .build();
+//    }
+
+
 
 //    @Bean(name="openAiChatClient")
 //    public ChatClient openAiChatModel(OpenAiChatModel openAiChatModel) {
