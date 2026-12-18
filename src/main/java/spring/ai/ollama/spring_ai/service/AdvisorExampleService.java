@@ -3,6 +3,7 @@ package spring.ai.ollama.spring_ai.service;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.ChatClientRequest;
+import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +27,7 @@ public class AdvisorExampleService {
         log.info("Calling AI.....");
 
         String response = chatClient.prompt()
-                .advisors(List.of(new SimpleLoggerAdvisor()))
+                .advisors(List.of(new SimpleLoggerAdvisor() , new SafeGuardAdvisor(List.of("violence", "hate","password"))))
                 .user(message)
                 .call()
                 .content();
